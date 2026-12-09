@@ -47,7 +47,8 @@ func TestXxx(t *testing.T) {
 
 func TestFileAgainstCIcapServer(t *testing.T) {
 	fn := "../tmp/exp-virus.csv"
-	fn = "../tmp/virus.zip"
+	// fn = "../tmp/virus.zip"
+	fn = "../tmp/basicConfig.yaml"
 	inf, err := os.Open(fn)
 	require.NoError(t, err)
 	fi, err := inf.Stat()
