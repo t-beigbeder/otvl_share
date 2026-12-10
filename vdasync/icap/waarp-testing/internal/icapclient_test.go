@@ -47,38 +47,42 @@ func TestXxx(t *testing.T) {
 
 func TestFileAgainstCIcapServer(t *testing.T) {
 	fn := "../tmp/exp-virus.csv"
-	// fn = "../tmp/virus.zip"
-	fn = "../tmp/basicConfig.yaml"
+	fn = "../tmp/virus.zip"
+	// fn = "../tmp/basicConfig.yaml"
+	fn = "../tmp/virus.tar30"
 	inf, err := os.Open(fn)
 	require.NoError(t, err)
 	fi, err := inf.Stat()
 	require.NoError(t, err)
 	serverAddr := "icap://127.0.0.1:1344/avscan"
 
+	httpReq, err := http.NewRequest(http.MethodGet, "http://someurl.com", nil)
 	require.NoError(t, err)
 	httpResp := &http.Response{
 		Status:     "200 OK",
 		StatusCode: http.StatusOK,
-		Proto:      "HTTP/1.0",
+		Proto:      "HTTP/1.1",
 		ProtoMajor: 1,
-		ProtoMinor: 0,
+		ProtoMinor: 1,
 		Header: http.Header{
 			"Content-Type":   []string{"application/octet-stream"},
 			"Content-Length": []string{fmt.Sprintf("%d", fi.Size())},
 		},
 		ContentLength: fi.Size(),
 		Body:          inf,
+		Request: httpReq,
 	}
 	icapRequest, err := icap.NewRespModRequest(serverAddr, httpResp, icap.NoPreview)
 	require.NoError(t, err)
 	icapRequest.Header.Set("Host", "127.0.0.1:1344")
+	icapRequest.Header.Set("Allow", "204")
 
 	ic := &icap.Client{}
-	_ = ic
+	lgr := common.DbgLogger()
+	lgr.Debug("TestFileAgainstCIcapServer", "Do", true)
 	resp, err := ic.Do(context.Background(), icapRequest)
 	require.NoError(t, err)
 
-	lgr := common.DbgLogger()
 	sc := resp.StatusCode
 	xvfp := resp.Header.Get("X-Violations-Found")
 	xvfs := resp.Header.Get("X-Violation-Found")
