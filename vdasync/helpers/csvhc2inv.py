@@ -59,7 +59,6 @@ def _to_inv(hs, crd, ifd, pfx, crp, clm, csz, szm, ext):
         hc = hs.get(rel_path, "")
         ifd.write(
             f"{rel_path},0,{int(float(line[sz_ix])*int(szm))},{lm},0,,{hc}\n")
-        sys.stderr.write(f"read {line} {rp_ix} {lm_ix}\n")
 
 
 def main():
@@ -74,8 +73,6 @@ def main():
         crd = csv.reader(cfd)
         with open(ifn, "w") as ifd:
             _to_inv(hs, crd, ifd, pfx, crp, clm, csz, szm, ext)
-
-    sys.stderr.write(f"here {hs}\n")
 
 
 if __name__ == "__main__":
