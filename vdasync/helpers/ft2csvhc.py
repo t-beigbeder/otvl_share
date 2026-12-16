@@ -1,6 +1,5 @@
 import hashlib
 import os
-from re import I
 import sys
 import stat
 import datetime as dt
