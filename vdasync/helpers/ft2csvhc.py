@@ -28,8 +28,8 @@ def main():
         for fn in fns:
             fp = f"{path}/{fn}"
             rfp = fp
-            if path.startswith(pfx):
-                rfp = f"{path[len(pfx):]}/{fn}"
+            if fp.startswith(pfx):
+                rfp = fp[len(pfx):]
             sr = os.stat(fp, follow_symlinks=False)
             isr = stat.S_ISREG(sr.st_mode)
             sz = sr.st_size
