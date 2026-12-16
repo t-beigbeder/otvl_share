@@ -29,7 +29,6 @@ def main():
             sys.stderr.write(f"\tfp {fp} isl {isl} size {sz/fszm} lmt {slmt}\n")
             if isl:
                 continue
-            
 
 
 if __name__ == "__main__":
