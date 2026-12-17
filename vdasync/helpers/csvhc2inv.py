@@ -67,16 +67,20 @@ def _to_inv(hs, crd, ifd, pfx, crp, clm, csz, szm, ext):
         ifd.write(f"{rel_path},0,{int(float(line[sz_ix])*int(szm))},{lm},0,,{hc}\n")
 
     lm = dt.datetime.strftime(dt.datetime.fromtimestamp(0), "%Y-%m-%dT%H:%M:%SZ")
+    root = pfx[:-1] if len(pfx) else ""
+    sys.stderr.write(f"root: {root}\n")
+    known_dirs = {root: True}
     for path in known_paths:
         for pp in pathlib.Path(path).parents:
             spp = str(pp)
-            if spp in known_paths:
-                continue
-            if spp + "/" == pfx:
-                ifd.write(f",1,0,{lm},0,,\n")
+            if spp == root:
                 break
+            if spp in known_paths or spp in known_dirs:
+                continue
+            known_dirs[spp] = True
             rel_path = spp[len(pfx):] if spp.startswith(pfx) else spp
             ifd.write(f"{rel_path},1,0,{lm},0,,\n")
+    ifd.write(f",1,0,{lm},0,,\n")
 
 
 def main():
