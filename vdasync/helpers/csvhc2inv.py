@@ -60,7 +60,7 @@ def _to_inv(hs, crd, ifd, pfx, crp, clm, csz, szm, ext):
             continue
         path = line[rp_ix]
         known_paths[path] = True
-        rel_path = path[len(pfx) :] if path.startswith(pfx) else path
+        rel_path = path[len(pfx):] if path.startswith(pfx) else path
         lm = "T".join(line[lm_ix].split()) + "Z"
         # RFC3339: 2026-12-04T06:35:28Z
         hc = hs.get(rel_path, "")
