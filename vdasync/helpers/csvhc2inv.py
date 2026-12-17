@@ -73,6 +73,7 @@ def _to_inv(hs, crd, ifd, pfx, crp, clm, csz, szm, ext):
             if spp in known_paths:
                 continue
             if spp + "/" == pfx:
+                ifd.write(f",1,0,{lm},0,,\n")
                 break
             rel_path = spp[len(pfx):] if spp.startswith(pfx) else spp
             ifd.write(f"{rel_path},1,0,{lm},0,,\n")
