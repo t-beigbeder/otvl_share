@@ -1,6 +1,7 @@
 import csv
 import pathlib
 import sys
+import datetime as dt
 
 
 def _usage():
@@ -42,7 +43,13 @@ def _c_ix(header, crp, clm, csz):
     return rpx, lmx, szx
 
 
+def _upd_missd(pfx: str, miss_dirs: dict, path: str):
+    for pp in pathlib.Path(path).parents:
+        miss_dirs[str(pp)] = True
+
+
 def _to_inv(hs, crd, ifd, pfx, crp, clm, csz, szm, ext):
+    known_paths = dict()
     cols_read = False
     rp_ix, lm_ix, sz_ix = -1, -1, -1
     for line in crd:
@@ -51,14 +58,24 @@ def _to_inv(hs, crd, ifd, pfx, crp, clm, csz, szm, ext):
             rp_ix, lm_ix, sz_ix = _c_ix(line, crp, clm, csz)
             ifd.write(f"relPath,isDir,size,mTime,isSymLink,symLinkTarget,{ext}\n")
             continue
-        rel_path = line[rp_ix]
-        if rel_path.startswith(pfx):
-            rel_path = rel_path[len(pfx):]
+        path = line[rp_ix]
+        known_paths[path] = True
+        rel_path = path[len(pfx) :] if path.startswith(pfx) else path
         lm = "T".join(line[lm_ix].split()) + "Z"
         # RFC3339: 2026-12-04T06:35:28Z
         hc = hs.get(rel_path, "")
-        ifd.write(
-            f"{rel_path},0,{int(float(line[sz_ix])*int(szm))},{lm},0,,{hc}\n")
+        ifd.write(f"{rel_path},0,{int(float(line[sz_ix])*int(szm))},{lm},0,,{hc}\n")
+
+    lm = dt.datetime.strftime(dt.datetime.fromtimestamp(0), "%Y-%m-%dT%H:%M:%SZ")
+    for path in known_paths:
+        for pp in pathlib.Path(path).parents:
+            spp = str(pp)
+            if spp in known_paths:
+                continue
+            if spp + "/" == pfx:
+                break
+            rel_path = spp[len(pfx):] if spp.startswith(pfx) else spp
+            ifd.write(f"{rel_path},1,0,{lm},0,,\n")
 
 
 def main():
