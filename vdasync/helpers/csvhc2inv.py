@@ -68,7 +68,6 @@ def _to_inv(hs, crd, ifd, pfx, crp, clm, csz, szm, ext):
 
     lm = dt.datetime.strftime(dt.datetime.fromtimestamp(0), "%Y-%m-%dT%H:%M:%SZ")
     root = pfx[:-1] if len(pfx) else ""
-    sys.stderr.write(f"root: {root}\n")
     known_dirs = {root: True}
     for path in known_paths:
         for pp in pathlib.Path(path).parents:
