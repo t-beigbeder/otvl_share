@@ -23,6 +23,7 @@ def main():
     csvf.write(f"{crp},{clm},{csz}\n")
     hshf = open(hfn, "w")
     for path, dns, fns in os.walk(root):
+        path = path.replace("\\", "/")
         if debug:
             sys.stderr.write(f"path {path}, dns {len(dns)} fns {len(fns)}\n")
         for fn in fns:
