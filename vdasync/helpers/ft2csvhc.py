@@ -32,10 +32,11 @@ def main():
                 rfp = fp[len(pfx):]
             sr = os.stat(fp, follow_symlinks=False)
             isr = stat.S_ISREG(sr.st_mode)
+            isl = stat.S_ISLNK(sr.st_mode)
             sz = sr.st_size
             lmt = sr.st_mtime
             slmt = dt.datetime.strftime(dt.datetime.fromtimestamp(lmt), '%Y-%m-%d %H:%M:%S')
-            if not isr:
+            if not isr and not isl:
                 if debug:
                     sys.stderr.write(f"\tfp {fp} size {sz/fszm} lmt {slmt}\n")
                 continue
