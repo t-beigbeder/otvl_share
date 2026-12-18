@@ -64,7 +64,7 @@ def _to_inv(hs, crd, ifd, pfx, crp, clm, csz, szm, ext):
         lm = "T".join(line[lm_ix].split()) + "Z"
         # RFC3339: 2026-12-04T06:35:28Z
         hc = hs.get(rel_path, "")
-        ifd.write(f"{rel_path},0,{int(float(line[sz_ix])*int(szm))},{lm},0,,{hc}\n")
+        ifd.write(f"{rel_path},0,{int(round(float(line[sz_ix])*int(szm)))},{lm},0,,{hc}\n")
 
     lm = dt.datetime.strftime(dt.datetime.fromtimestamp(0), "%Y-%m-%dT%H:%M:%SZ")
     root = pfx[:-1] if len(pfx) else ""

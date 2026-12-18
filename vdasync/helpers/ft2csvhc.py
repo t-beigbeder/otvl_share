@@ -46,9 +46,9 @@ def main():
                     if not bs:
                         break
                     h.update(bs)
-            csvf.write(f"{fp},{slmt},{sz/fszm:.6f}\n")
+            csvf.write(f"{fp},{slmt},{sz/fszm:.7f}\n")
             if debug:
-                sys.stderr.write(f"{fp},{slmt},{sz/fszm:.6f}\n")
+                sys.stderr.write(f"{fp},{slmt},{sz/fszm:.7f}\n")
             hshf.write(f"{h.hexdigest()} {rfp}\n")
             if debug:
                 sys.stdout.write(f"{h.hexdigest()} {rfp}\n")
